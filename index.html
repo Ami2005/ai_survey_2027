@@ -247,9 +247,7 @@ function applyPeriod(now = Date.now()) {
   $("lead").hidden = true;
   show("warn",
     st === "before" ? "아직 설문조사 기간이 아닙니다." : "설문조사 기간이 아닙니다.",
-    st === "before"
-      ? `설문조사 기간: ${CONFIG.PERIOD.label}\n\n기간 중에 다시 접속해 주세요.`
-      : `설문조사 기간: ${CONFIG.PERIOD.label}`);
+    `설문조사 기간: ${CONFIG.PERIOD.label}`);
   return false;
 }
 applyPeriod();
