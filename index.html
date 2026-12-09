@@ -247,9 +247,8 @@ function applyPeriod(now = Date.now()) {
   show("warn",
     st === "before" ? "아직 설문조사 기간이 아닙니다." : "설문조사 기간이 아닙니다.",
     st === "before"
-      ? `설문조사 기간: ${CONFIG.PERIOD.label}\n기간 중에 다시 접속해 주세요.`
-      : `설문조사 기간: ${CONFIG.PERIOD.label}\n설문조사가 종료되었습니다.
-참여해 주셔서 감사합니다.`);
+      ? `설문조사 기간: ${CONFIG.PERIOD.label}\n\n기간 중에 다시 접속해 주세요.`
+      : `설문조사 기간: ${CONFIG.PERIOD.label}\n\n설문조사가 종료되었습니다.`);
   return false;
 }
 applyPeriod();
