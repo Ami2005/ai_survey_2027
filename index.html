@@ -121,7 +121,9 @@ const CONFIG = {
     "AI미사용자": { title: "AI 미사용자 대상 설문조사", url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=ihorqG5KoEK6kcA0qTGkwFy8Cx936BNCmZTcihaT2otUNUZQN0hQV1lDOFJMRUY3WjFJODRUNzdEOS4u&rd995238a5ba34ec7b9238e8fc1775554=CONTACTVALUE" }
   },
   PLACEHOLDER: "CONTACTVALUE",
-  ADMIN_CONTACT: "설문 담당자"
+  ADMIN_CONTACT: "설문 담당자",
+  // 설문조사 기간 (한국 시간). 기간 밖에는 입력 칸을 숨기고 조회하지 않는다.
+  PERIOD: { start: "2026-12-09T00:00:00+09:00", end: "2026-12-11T23:59:59+09:00", label: "2026.12.9 수 ~ 11 금" }
 };
 
 // 데모용 가상 데이터 (실제 명단 아님)
@@ -228,8 +230,33 @@ $("again").addEventListener("click", () => {
   $("contact").focus();
 });
 
+// 설문조사 기간 확인: "before" | "open" | "after"
+function periodState(now = Date.now()) {
+  if (now < Date.parse(CONFIG.PERIOD.start)) return "before";
+  if (now > Date.parse(CONFIG.PERIOD.end)) return "after";
+  return "open";
+}
+// 기간 밖이면 입력 영역을 숨기고 안내만 표시한다. 기간 안이면 true.
+function applyPeriod(now = Date.now()) {
+  const st = periodState(now);
+  if (st === "open") return true;
+  $("out").innerHTML = "";
+  setStep(1);
+  $("f").hidden = true;
+  $("lead").hidden = true;
+  show("warn",
+    st === "before" ? "아직 설문조사 기간이 아닙니다." : "설문조사 기간이 아닙니다.",
+    st === "before"
+      ? `설문조사 기간: ${CONFIG.PERIOD.label}\n기간 중에 다시 접속해 주세요.`
+      : `설문조사 기간: ${CONFIG.PERIOD.label}\n설문조사가 종료되었습니다.
+참여해 주셔서 감사합니다.`);
+  return false;
+}
+applyPeriod();
+
 $("f").addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (!applyPeriod()) return; // 기간 밖에는 조회하지 않음
   const c = normalize($("contact").value);
   if (!c) { show("err", "입력 형식을 확인해 주세요.", "휴대폰 번호(010으로 시작) 또는 이메일 주소를 입력해 주세요."); return; }
   const btn = $("go"); btn.disabled = true; btn.textContent = "확인 중…";
@@ -241,7 +268,7 @@ $("f").addEventListener("submit", async (e) => {
       if (!url) throw new Error("unknown type");
       show("ok", "대상자로 확인되었습니다.", `[설문 시작하기] 버튼을 클릭하면 설문조사로 이동합니다.\n설문에 대상자 검색에 확인된 연락처는 자동으로 입력되며 수정하지 마세요.\n제출 전에 창을 닫으셨다면 이 페이지에서 다시 확인하시면 됩니다.`);
       showQuery(c);
-      showCta(url, () => markStarted(c));
+      showCta(url, (ev) => { if (!applyPeriod()) { ev.preventDefault(); return; } markStarted(c); });
       setStep(2);
     } else if (r.result === "completed") {
       show("warn", "이미 참여하셨습니다.", "설문을 제출해 주셔서 감사합니다.\n설문은 한 분당 한 번만 참여할 수 있습니다.");
