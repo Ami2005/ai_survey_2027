@@ -266,7 +266,7 @@ $("f").addEventListener("submit", async (e) => {
       const url = formUrl(r.type, c.value);
       const f = CONFIG.FORMS[r.type];
       if (!url) throw new Error("unknown type");
-      show("ok", "대상자로 확인되었습니다.", `[설문 시작하기] 버튼을 클릭하면 설문조사로 이동합니다.\n설문에 대상자 검색에 확인된 연락처는 자동으로 입력되며 수정하지 마세요.\n제출 전에 창을 닫으셨다면 이 페이지에서 다시 확인하시면 됩니다.`);
+      show("ok", "설문 대상자로 확인되었습니다.", `[설문 시작하기] 버튼을 클릭하면 설문조사로 이동합니다.\n설문에 대상자 검색에 확인된 연락처는 자동으로 입력되며 수정하지 마세요.\n제출 전에 창을 닫으셨다면 이 페이지에서 다시 확인하시면 됩니다.`);
       showQuery(c);
       showCta(url, (ev) => { if (!applyPeriod()) { ev.preventDefault(); return; } markStarted(c); });
       setStep(2);
