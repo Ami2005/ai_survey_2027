@@ -245,6 +245,8 @@ function applyPeriod(now = Date.now()) {
   setStep(1);
   $("f").hidden = true;
   $("lead").hidden = true;
+  $("step").hidden = true;                              // STEP 표시 숨김
+  document.querySelector(".progress").hidden = true;    // 단계 표시줄 숨김
   show("warn",
     st === "before" ? "아직 설문조사 기간이 아닙니다." : "설문조사 기간이 아닙니다.",
     `설문조사 기간: ${CONFIG.PERIOD.label}`);
