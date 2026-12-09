@@ -4,56 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세무·회계 AI 교육 설문 참여</title>
+<title>2027 세무·회계 AI 교육 설문</title>
 <style>
-  :root { --ink:#1f2328; --muted:#5b6470; --line:#d8dde3; --brand:#0f6cbd; --bg:#f5f7f9; --ok:#0e7a3a; --warn:#9a5b00; --err:#b42318; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
-  main { max-width: 440px; margin: 8vh auto; padding: 0 20px; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:28px 24px; }
-  h1 { font-size:1.3rem; margin:0 0 6px; }
-  p.lead { color:var(--muted); margin:0 0 22px; font-size:.95rem; }
-  label { display:block; font-weight:600; margin-bottom:6px; font-size:.95rem; }
-  input { width:100%; font-size:1.05rem; padding:12px 14px; border:1px solid var(--line); border-radius:8px; }
-  input:focus { outline:2px solid var(--brand); outline-offset:1px; border-color:var(--brand); }
-  .hint { color:var(--muted); font-size:.85rem; margin:6px 0 18px; }
-  button, a.btn { display:block; width:100%; text-align:center; font-size:1.05rem; font-weight:600; padding:12px; border-radius:8px; border:0; background:var(--brand); color:#fff; cursor:pointer; text-decoration:none; }
+  :root {
+    --bg:#e3e6da; --card:#ffffff; --layer1:#f3f4ee; --layer2:#ebede4;
+    --ink:#1d2a22; --muted:#6b7268; --line:#dfe2d8; --dash:#e2e4dc;
+    --accent:#c8f08f; --accent-hover:#b8e679;
+    --ok-bg:#f2fbe3; --ok-line:#c8f08f; --ok:#2d4a12; --warn-bg:#faf6df; --warn:#5f4c00;
+    --mono: ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,"D2Coding",monospace;
+  }
+  * { box-sizing:border-box; }
+  h1, p, .msg, .query { word-break:keep-all; overflow-wrap:break-word; }
+  body {
+    margin:0; min-height:100vh; color:var(--ink); line-height:1.6;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:var(--bg) repeating-linear-gradient(90deg, transparent 0 119px, rgba(29,42,34,.05) 119px 120px);
+  }
+  main { max-width:460px; margin:0 auto; padding:9vh 22px 40px; }
+
+  /* 겹친 카드 */
+  .stack { position:relative; }
+  .stack::before, .stack::after { content:""; position:absolute; inset:0; border-radius:28px; }
+  .stack::before { background:var(--layer2); transform:rotate(-4deg) translate(-8px, 6px); }
+  .stack::after  { background:var(--layer1); transform:rotate(2.5deg) translate(10px, 4px); }
+  .card { position:relative; z-index:1; background:var(--card); border-radius:28px; padding:30px 28px 26px;
+          box-shadow:0 1px 2px rgba(29,42,34,.06), 0 12px 32px rgba(29,42,34,.08); }
+
+  /* 단계 표시줄 */
+  .progress { display:flex; gap:6px; margin-bottom:26px; }
+  .progress span { width:28px; height:4px; border-radius:2px; background:var(--dash); transition:background .2s; }
+  .progress span.on { background:var(--ink); }
+
+  .eyebrow { font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); margin:0 0 8px; }
+  h1 { font-size:1.55rem; line-height:1.3; font-weight:800; letter-spacing:-.01em; margin:0 0 12px; }
+  p.lead { color:var(--muted); margin:0 0 26px; font-size:.93rem; }
+
+  label { display:block; font-size:.8rem; font-weight:700; letter-spacing:.02em; color:var(--ink); margin-bottom:10px; }
   .row { display:flex; gap:8px; align-items:stretch; }
-  .row input { flex:1; min-width:0; }
-  #go { display:inline-block; width:auto; flex:none; width:5.5em; padding:0 8px; font-size:.95rem; font-weight:600; background:#1f2328; color:#fff; border:0; white-space:nowrap; }
-  #go:hover:not([disabled]) { background:#000; }
+  input { flex:1; min-width:0; font:inherit; font-size:1rem; padding:12px 16px; color:var(--ink);
+          background:#fff; border:1.5px solid var(--line); border-radius:14px; }
+  input::placeholder { color:#a3a99f; }
+  input:focus { outline:none; border-color:var(--ink); }
+  .hint { color:var(--muted); font-size:.83rem; margin:8px 0 0 2px; }
+
+  button, a.btn { font:inherit; cursor:pointer; text-decoration:none; border:0; }
+  #go { flex:none; width:5.5em; padding:0 8px; border-radius:14px; background:var(--accent); color:var(--ink); font-size:.93rem; font-weight:600; white-space:nowrap; }
+  #go:hover:not([disabled]) { background:var(--accent-hover); }
   button[disabled] { opacity:.6; cursor:default; }
-  button.linkish { display:block; width:auto; margin:14px auto 0; padding:4px 6px; background:none; color:var(--muted); font-size:.85rem; font-weight:400; text-decoration:underline; }
   [hidden] { display:none !important; }
-  button.secondary { background:#fff; color:var(--brand); border:1px solid var(--line); margin-top:10px; }
-  .query { margin:18px 0 -8px; color:var(--ink); font-size:.9rem; font-weight:600; }
-  .msg { margin-top:18px; padding:14px; border-radius:8px; font-size:.95rem; }
-  .msg.ok { background:#eaf6ee; color:var(--ok); }
-  .msg.warn { background:#fff5e6; color:var(--warn); }
-  .msg.err { background:#fdecea; color:var(--err); }
-  .msg strong { display:block; margin-bottom:4px; }
-  .msg a.btn { margin-top:12px; background:#1f2328; color:#fff; }
-  .msg a.btn:hover { background:#000; }
-  footer { color:var(--muted); font-size:.8rem; margin-top:16px; text-align:center; }
-  .demo { background:#fff5e6; color:var(--warn); font-size:.8rem; padding:6px 10px; border-radius:6px; margin-bottom:14px; }
+
+  /* 결과 */
+  .query { margin:0 0 10px; color:var(--muted); font-size:.9rem; }
+  .query .val { color:var(--ink); font-weight:600; }
+  .msg { margin-top:22px; padding:16px 18px; border-radius:16px; font-size:.92rem; }
+  #out .query + .msg { margin-top:0; }
+  #out:has(.query) { margin-top:4px; }
+  /* 알림 상자는 종류와 관계없이 하나의 스타일로 통일 */
+  .msg { background:var(--ok-bg); color:var(--ok); border:1.5px solid var(--ok-line); }
+  .msg strong { display:block; margin-bottom:4px; font-weight:600; }
+
+  /* 하단 버튼: 텍스트 버튼 + 라임색 알약 버튼 */
+  .actions { display:flex; justify-content:center; margin-top:14px; }
+  .text-btn { background:none; color:var(--muted); font-size:.85rem; font-weight:400; padding:4px 6px; text-decoration:underline; }
+  .text-btn:hover { color:var(--ink); }
+  a.btn.pill { display:block; text-align:center; margin-top:14px; background:var(--accent); color:var(--ink); font-weight:600; font-size:.98rem; padding:12px; border-radius:14px; }
+  a.btn.pill:hover { background:var(--accent-hover); }
+
+  .demo { font-family:var(--mono); font-size:.72rem; color:var(--warn); background:var(--warn-bg); padding:6px 10px; border-radius:10px; margin-bottom:16px; }
+
+  @media (max-width:400px) {
+    main { padding-top:6vh; }
+    .card { padding:26px 20px 22px; }
+    h1 { font-size:1.35rem; }
+    a.btn.pill { padding:12px 20px; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <div class="card">
-    <div class="demo" id="demoBadge" hidden>데모 모드: 실제 명단이 아니라 가상 데이터로 동작합니다.</div>
-    <h1>세무·회계 AI 교육 설문 참여</h1>
-    <p class="lead" id="lead">수요조사 때 남겨 주신 휴대폰 번호 또는 이메일 주소를 입력해 주세요. 확인 후 해당 설문으로 안내해 드립니다.</p>
-    <form id="f" novalidate>
-      <label for="contact">휴대폰 번호 또는 이메일</label>
-      <div class="row">
-        <input id="contact" name="contact" autocomplete="off" inputmode="email" placeholder="01012345678 또는 이메일" required>
-        <button id="go" type="submit">확인</button>
+  <div class="stack">
+    <div class="card">
+      <div class="progress" aria-hidden="true"><span class="on" id="p1"></span><span id="p2"></span></div>
+      <div class="demo" id="demoBadge" hidden>DEMO · 가상 데이터로 동작합니다</div>
+      <p class="eyebrow" id="step">Step 01 · 대상자 확인</p>
+      <h1>2027 세무·회계 AI 교육 설문</h1>
+      <p class="lead" id="lead">개인정보 수집 및 이용 동의해주신 수요조사 때 남겨 주신 휴대폰 번호 또는 이메일 주소를 입력해 주세요. 설문 대상자인지 확인 후 설문을 시작할 수 있습니다.</p>
+      <form id="f" novalidate>
+        <label for="contact">휴대폰 번호 또는 이메일</label>
+        <div class="row">
+          <input id="contact" name="contact" autocomplete="off" inputmode="email" placeholder="01012345678 또는 이메일" required>
+          <button id="go" type="submit">확인</button>
+        </div>
+        <div class="hint">하이픈(-)은 넣어도 되고 빼도 됩니다.</div>
+      </form>
+      <div id="out" aria-live="polite"></div>
+      <div class="actions" id="actions" hidden>
+        <button type="button" id="again" class="text-btn">다른 연락처로 재검색</button>
       </div>
-      <div class="hint">하이픈(-)은 넣어도 되고 빼도 됩니다.</div>
-    </form>
-    <div id="out" aria-live="polite"></div>
-    <button type="button" id="again" class="linkish" hidden>다른 연락처로 재검색</button>
+    </div>
   </div>
 </main>
 
@@ -104,16 +152,27 @@ async function check(c) {
     if (hits.length === 0) return { result: "notfound" };
     if (hits.length > 1) return { result: "ambiguous" };
     if (hits[0].status === "완료") return { result: "completed" };
-    hits[0].status = "진행 중";
     return { result: "ok", type: hits[0].type };
   }
+  // action "check": 확인만 함 (상태 변경 없음)
   const res = await fetch(CONFIG.CHECK_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" }, // CORS 사전 요청을 피하려고 text/plain 사용
-    body: JSON.stringify({ kind: c.kind, contact: c.value })
+    body: JSON.stringify({ kind: c.kind, contact: c.value, action: "check" })
   });
   if (!res.ok) throw new Error("HTTP " + res.status);
   return res.json();
+}
+
+// '설문 시작하기'를 누를 때 흐름 1에 action "start"를 보내 '진행 중'으로 기록한다.
+// 페이지를 떠나도 전송되도록 sendBeacon(없으면 keepalive fetch)을 쓴다.
+function markStarted(c) {
+  if (isDemo) { const p = DEMO.find(p => (c.kind === "phone" ? p.phone : p.email) === c.value); if (p) p.status = "진행 중"; return; }
+  const body = JSON.stringify({ kind: c.kind, contact: c.value, action: "start" });
+  const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
+  if (!(navigator.sendBeacon && navigator.sendBeacon(CONFIG.CHECK_ENDPOINT, blob))) {
+    fetch(CONFIG.CHECK_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true }).catch(() => {});
+  }
 }
 
 function formUrl(type, contact) {
@@ -122,17 +181,13 @@ function formUrl(type, contact) {
   return f.url.includes(CONFIG.PLACEHOLDER) ? f.url.replace(CONFIG.PLACEHOLDER, encodeURIComponent(contact)) : f.url;
 }
 
-function show(cls, title, body, link) {
+function show(cls, title, body) {
   const out = $("out");
   out.innerHTML = "";
   const box = document.createElement("div");
   box.className = "msg " + cls;
   const s = document.createElement("strong"); s.textContent = title; box.appendChild(s);
   const t = document.createElement("span"); t.textContent = body; box.appendChild(t);
-  if (link) {
-    const a = document.createElement("a"); a.className = "btn"; a.href = link.href; a.textContent = link.text;
-    a.rel = "noreferrer"; box.appendChild(a);
-  }
   out.appendChild(box);
 }
 
@@ -141,20 +196,32 @@ function showQuery(c) {
   const v = c.kind === "phone" ? c.value.replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3") : c.value;
   const p = document.createElement("p");
   p.className = "query";
-  p.textContent = `"${v}"으로 검색한 결과`;
+  const val = document.createElement("span"); val.className = "val"; val.textContent = v;
+  p.append('"', val, '"으로 검색한 결과');
   $("out").prepend(p);
 }
 
-// 확인에 성공하면 입력 영역을 숨기고, 다시 입력할 수 있는 링크를 보여 준다
-function setFormVisible(visible) {
-  $("f").hidden = !visible;
-  $("lead").hidden = !visible;
-  $("again").hidden = visible;
+// 결과 상자 아래의 '설문 시작하기' 버튼
+function showCta(href, onClick) {
+  const a = document.createElement("a");
+  a.className = "btn pill"; a.href = href; a.rel = "noreferrer"; a.textContent = "설문 시작하기";
+  a.addEventListener("click", onClick);
+  $("out").appendChild(a);
+}
+
+// 단계 전환: 1 = 본인 확인(입력), 2 = 설문 안내
+function setStep(n) {
+  const two = n === 2;
+  $("f").hidden = two;
+  $("lead").hidden = two;
+  $("actions").hidden = !two;
+  $("p2").classList.toggle("on", two);
+  $("step").textContent = two ? "Step 02 · 설문 안내" : "Step 01 · 대상자 확인";
 }
 $("again").addEventListener("click", () => {
   $("out").innerHTML = "";
   $("contact").value = "";
-  setFormVisible(true);
+  setStep(1);
   $("contact").focus();
 });
 
@@ -169,9 +236,10 @@ $("f").addEventListener("submit", async (e) => {
       const url = formUrl(r.type, c.value);
       const f = CONFIG.FORMS[r.type];
       if (!url) throw new Error("unknown type");
-      show("ok", "대상자로 확인되었습니다.", `'${f.title}'(으)로 이동합니다. 연락처는 설문에 자동으로 입력되어 있습니다. 제출 전에 창을 닫으셨다면 이 페이지에서 다시 확인하시면 됩니다.`, { href: url, text: "설문 시작하기" });
+      show("ok", "대상자로 확인되었습니다.", `[설문 시작하기] 버튼을 클릭하면 설문조사로 이동합니다. 설문에 대상자 검색에 확인된 연락처는 자동으로 입력되며 수정하지 마세요. 제출 전에 창을 닫으셨다면 이 페이지에서 다시 확인하시면 됩니다.`);
       showQuery(c);
-      setFormVisible(false);
+      showCta(url, () => markStarted(c));
+      setStep(2);
     } else if (r.result === "completed") {
       show("warn", "이미 참여하셨습니다.", "설문을 제출해 주셔서 감사합니다. 설문은 한 분당 한 번만 참여할 수 있습니다.");
     } else if (r.result === "ambiguous") {
