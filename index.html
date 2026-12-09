@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>세무·회계 AI 교육 설문 참여</title>
+<style>
+  :root { --ink:#1f2328; --muted:#5b6470; --line:#d8dde3; --brand:#0f6cbd; --bg:#f5f7f9; --ok:#0e7a3a; --warn:#9a5b00; --err:#b42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  main { max-width: 440px; margin: 8vh auto; padding: 0 20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:28px 24px; }
+  h1 { font-size:1.3rem; margin:0 0 6px; }
+  p.lead { color:var(--muted); margin:0 0 22px; font-size:.95rem; }
+  label { display:block; font-weight:600; margin-bottom:6px; font-size:.95rem; }
+  input { width:100%; font-size:1.05rem; padding:12px 14px; border:1px solid var(--line); border-radius:8px; }
+  input:focus { outline:2px solid var(--brand); outline-offset:1px; border-color:var(--brand); }
+  .hint { color:var(--muted); font-size:.85rem; margin:6px 0 18px; }
+  button, a.btn { display:block; width:100%; text-align:center; font-size:1.05rem; font-weight:600; padding:12px; border-radius:8px; border:0; background:var(--brand); color:#fff; cursor:pointer; text-decoration:none; }
+  .row { display:flex; gap:8px; align-items:stretch; }
+  .row input { flex:1; min-width:0; }
+  #go { display:inline-block; width:auto; flex:none; width:5.5em; padding:0 8px; font-size:.95rem; font-weight:600; background:#1f2328; color:#fff; border:0; white-space:nowrap; }
+  #go:hover:not([disabled]) { background:#000; }
+  button[disabled] { opacity:.6; cursor:default; }
+  button.linkish { display:block; width:auto; margin:14px auto 0; padding:4px 6px; background:none; color:var(--muted); font-size:.85rem; font-weight:400; text-decoration:underline; }
+  [hidden] { display:none !important; }
+  button.secondary { background:#fff; color:var(--brand); border:1px solid var(--line); margin-top:10px; }
+  .query { margin:18px 0 -8px; color:var(--ink); font-size:.9rem; font-weight:600; }
+  .msg { margin-top:18px; padding:14px; border-radius:8px; font-size:.95rem; }
+  .msg.ok { background:#eaf6ee; color:var(--ok); }
+  .msg.warn { background:#fff5e6; color:var(--warn); }
+  .msg.err { background:#fdecea; color:var(--err); }
+  .msg strong { display:block; margin-bottom:4px; }
+  .msg a.btn { margin-top:12px; background:#1f2328; color:#fff; }
+  .msg a.btn:hover { background:#000; }
+  footer { color:var(--muted); font-size:.8rem; margin-top:16px; text-align:center; }
+  .demo { background:#fff5e6; color:var(--warn); font-size:.8rem; padding:6px 10px; border-radius:6px; margin-bottom:14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="demo" id="demoBadge" hidden>데모 모드: 실제 명단이 아니라 가상 데이터로 동작합니다.</div>
+    <h1>세무·회계 AI 교육 설문 참여</h1>
+    <p class="lead" id="lead">수요조사 때 남겨 주신 휴대폰 번호 또는 이메일 주소를 입력해 주세요. 확인 후 해당 설문으로 안내해 드립니다.</p>
+    <form id="f" novalidate>
+      <label for="contact">휴대폰 번호 또는 이메일</label>
+      <div class="row">
+        <input id="contact" name="contact" autocomplete="off" inputmode="email" placeholder="01012345678 또는 이메일" required>
+        <button id="go" type="submit">확인</button>
+      </div>
+      <div class="hint">하이픈(-)은 넣어도 되고 빼도 됩니다.</div>
+    </form>
+    <div id="out" aria-live="polite"></div>
+    <button type="button" id="again" class="linkish" hidden>다른 연락처로 재검색</button>
+  </div>
+</main>
+
+<script>
+/* ===== 운영 설정 (배포 전에 채우기) =====
+ * CHECK_ENDPOINT: Power Automate "대상자 확인" 흐름의 HTTP POST URL. 비워 두면 데모 모드.
+ * FORMS: 설문 유형별 사전 채움 URL. Forms의 "미리 채워진 URL 가져오기"에서
+ *        연락처 문항에 CONTACTVALUE 라고 입력해서 만든 링크를 그대로 붙여 넣습니다.
+ */
+const CONFIG = {
+  CHECK_ENDPOINT: "https://defaulta82b1a8a4a6e42a0ba91c034a931a4.c0.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/22/workflows/2f08fc014e5f43d9b6eba7366c2b5587/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_LBuO9uaxZ1eLdW70tLe-XtFoIj4ZvKT0E-jQoVX-6w",
+  FORMS: {
+    "AI사용자":   { title: "AI 사용자 대상 설문조사",   url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=ihorqG5KoEK6kcA0qTGkwFy8Cx936BNCmZTcihaT2otUNEJQWVU1SEtTTTU5MTVBVzNKUTA2TFZDUi4u&rac4844865fe14b91b4f9aaba90b3a61d=CONTACTVALUE" },
+    "AI미사용자": { title: "AI 미사용자 대상 설문조사", url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=ihorqG5KoEK6kcA0qTGkwFy8Cx936BNCmZTcihaT2otUNUZQN0hQV1lDOFJMRUY3WjFJODRUNzdEOS4u&rd995238a5ba34ec7b9238e8fc1775554=CONTACTVALUE" }
+  },
+  PLACEHOLDER: "CONTACTVALUE",
+  ADMIN_CONTACT: "설문 담당자"
+};
+
+// 데모용 가상 데이터 (실제 명단 아님)
+const DEMO = [
+  { phone: "01011112222", email: "a@example.com", type: "AI사용자",   status: "미참여" },
+  { phone: "01033334444", email: "b@example.com", type: "AI미사용자", status: "진행 중" },
+  { phone: "01055556666", email: "c@example.com", type: "AI사용자",   status: "완료" },
+  { phone: "01077778888", email: "dup@example.com", type: "AI사용자", status: "미참여" },
+  { phone: "01099990000", email: "dup@example.com", type: "AI미사용자", status: "미참여" }
+];
+
+const $ = (id) => document.getElementById(id);
+const isDemo = !CONFIG.CHECK_ENDPOINT;
+$("demoBadge").hidden = !isDemo;
+
+function normalize(raw) {
+  const v = (raw || "").trim();
+  if (v.includes("@")) {
+    const e = v.toLowerCase();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? { kind: "email", value: e } : null;
+  }
+  const d = v.replace(/[\s\-().]/g, "");
+  if (/^\+?82/.test(d)) { const n = "0" + d.replace(/^\+?82/, ""); return /^01\d{8,9}$/.test(n) ? { kind: "phone", value: n } : null; }
+  return /^01\d{8,9}$/.test(d) ? { kind: "phone", value: d } : null;
+}
+
+async function check(c) {
+  if (isDemo) {
+    await new Promise(r => setTimeout(r, 400));
+    const hits = DEMO.filter(p => (c.kind === "phone" ? p.phone : p.email) === c.value);
+    if (hits.length === 0) return { result: "notfound" };
+    if (hits.length > 1) return { result: "ambiguous" };
+    if (hits[0].status === "완료") return { result: "completed" };
+    hits[0].status = "진행 중";
+    return { result: "ok", type: hits[0].type };
+  }
+  const res = await fetch(CONFIG.CHECK_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" }, // CORS 사전 요청을 피하려고 text/plain 사용
+    body: JSON.stringify({ kind: c.kind, contact: c.value })
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+
+function formUrl(type, contact) {
+  const f = CONFIG.FORMS[type];
+  if (!f) return null;
+  return f.url.includes(CONFIG.PLACEHOLDER) ? f.url.replace(CONFIG.PLACEHOLDER, encodeURIComponent(contact)) : f.url;
+}
+
+function show(cls, title, body, link) {
+  const out = $("out");
+  out.innerHTML = "";
+  const box = document.createElement("div");
+  box.className = "msg " + cls;
+  const s = document.createElement("strong"); s.textContent = title; box.appendChild(s);
+  const t = document.createElement("span"); t.textContent = body; box.appendChild(t);
+  if (link) {
+    const a = document.createElement("a"); a.className = "btn"; a.href = link.href; a.textContent = link.text;
+    a.rel = "noreferrer"; box.appendChild(a);
+  }
+  out.appendChild(box);
+}
+
+// 결과 상자 위에 검색한 연락처를 보여 준다 (휴대폰은 하이픈을 넣어 표시)
+function showQuery(c) {
+  const v = c.kind === "phone" ? c.value.replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3") : c.value;
+  const p = document.createElement("p");
+  p.className = "query";
+  p.textContent = `"${v}"으로 검색한 결과`;
+  $("out").prepend(p);
+}
+
+// 확인에 성공하면 입력 영역을 숨기고, 다시 입력할 수 있는 링크를 보여 준다
+function setFormVisible(visible) {
+  $("f").hidden = !visible;
+  $("lead").hidden = !visible;
+  $("again").hidden = visible;
+}
+$("again").addEventListener("click", () => {
+  $("out").innerHTML = "";
+  $("contact").value = "";
+  setFormVisible(true);
+  $("contact").focus();
+});
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const c = normalize($("contact").value);
+  if (!c) { show("err", "입력 형식을 확인해 주세요.", "휴대폰 번호(010으로 시작) 또는 이메일 주소를 입력해 주세요."); return; }
+  const btn = $("go"); btn.disabled = true; btn.textContent = "확인 중…";
+  try {
+    const r = await check(c);
+    if (r.result === "ok") {
+      const url = formUrl(r.type, c.value);
+      const f = CONFIG.FORMS[r.type];
+      if (!url) throw new Error("unknown type");
+      show("ok", "대상자로 확인되었습니다.", `'${f.title}'(으)로 이동합니다. 연락처는 설문에 자동으로 입력되어 있습니다. 제출 전에 창을 닫으셨다면 이 페이지에서 다시 확인하시면 됩니다.`, { href: url, text: "설문 시작하기" });
+      showQuery(c);
+      setFormVisible(false);
+    } else if (r.result === "completed") {
+      show("warn", "이미 참여하셨습니다.", "설문을 제출해 주셔서 감사합니다. 설문은 한 분당 한 번만 참여할 수 있습니다.");
+    } else if (r.result === "ambiguous") {
+      show("warn", "확인이 필요합니다.", `입력하신 연락처로 여러 명이 확인되어 자동으로 안내해 드릴 수 없습니다. ${CONFIG.ADMIN_CONTACT}에게 문의해 주세요.`);
+    } else {
+      show("err", "설문 대상자 명단에서 찾을 수 없습니다.", "수요조사 때 남기신 연락처가 맞는지 확인해 주세요. 휴대폰으로 찾지 못하면 이메일로도 시도해 보세요.");
+    }
+  } catch (err) {
+    show("err", "일시적인 오류가 발생했습니다.", "잠시 후 다시 시도해 주세요.");
+  } finally {
+    btn.disabled = false; btn.textContent = "확인";
+  }
+});
+</script>
+</body>
+</html>
