@@ -8,6 +8,7 @@
 | 🔗 설문 참여 페이지 (참여자용 공통 URL) | https://ami2005.github.io/ai_survey_2027/ |
 | 📅 설문조사 기간 | **2026.12.9(수) ~ 12.11(금)**, 한국 시간 |
 | 📘 만들기 실습 가이드 (PDF, A4 가로 12쪽) | [guide/SurveyFor2027_guide.pdf](guide/SurveyFor2027_guide.pdf) |
+| ⚙️ Power Automate · Forms 설정 가이드 | [docs/power-automate-guide.md](docs/power-automate-guide.md) |
 
 ---
 
@@ -53,6 +54,7 @@
 |---|---|
 | `index.html` | 확인 페이지 본체. GitHub Pages로 배포되는 파일 하나짜리 웹 페이지 |
 | `guide/SurveyFor2027_guide.pdf` | 같은 시스템을 처음부터 만드는 교육용 실습 가이드 |
+| `docs/power-automate-guide.md` | Forms 설정, 흐름 3개의 동작·식, 시험·문제 해결 (개인정보 가림) |
 | `README.md` | 지금 보고 있는 안내 문서 |
 
 ## 개인정보 보호
@@ -62,7 +64,7 @@
 
 ## 내 환경에 맞게 쓰려면
 
-`index.html`의 `CONFIG`에서 아래 값만 바꾸면 됩니다(안내문에 보이는 기간 문구도 함께). 자세한 과정은 [실습 가이드](guide/SurveyFor2027_guide.pdf) 6~8장에 있습니다.
+`index.html`의 `CONFIG`에서 아래 값만 바꾸면 됩니다(안내문에 보이는 기간 문구도 함께). 자세한 과정은 [실습 가이드](guide/SurveyFor2027_guide.pdf) 6~8장과 [Power Automate 설정 가이드](docs/power-automate-guide.md)에 있습니다.
 
 ```js
 const CONFIG = {
