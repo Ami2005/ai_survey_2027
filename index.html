@@ -203,7 +203,7 @@ function showQuery(c) {
   const p = document.createElement("p");
   p.className = "query";
   const val = document.createElement("span"); val.className = "val"; val.textContent = v;
-  p.append('"', val, '"으로 검색한 결과');
+  p.append(val, '으로 검색한 결과');
   $("out").prepend(p);
 }
 
