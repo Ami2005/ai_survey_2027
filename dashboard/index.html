@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2027 세무·회계 AI 교육 설문 결과</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* 확인 페이지(index.html)와 같은 디자인 값 */
+  :root {
+    color-scheme:light;
+    --bg:#e3e6da; --card:#ffffff; --layer1:#f3f4ee; --layer2:#ebede4;
+    --ink:#1d2a22; --muted:#6b7268; --on-bg:#59614f; --line:#dfe2d8; --dash:#e2e4dc;
+    --accent:#c8f08f; --accent-hover:#b8e679; --ok-bg:#f2fbe3; --ok:#2d4a12;
+    --first:#1d2a22; --a:#4f9420; --a2:#c8f08f; --b:#7a5bd0;
+    --shadow:0 1px 2px rgba(29,42,34,.06), 0 12px 32px rgba(29,42,34,.08);
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); line-height:1.6; word-break:keep-all; overflow-wrap:break-word; overflow-x:clip;
+         font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",dotum,"돋움",sans-serif; }
+  main { max-width:1120px; margin:0 auto; padding:56px 22px 64px; }
+  p { margin:0; }
+  h1 { font-size:1.55rem; line-height:1.3; font-weight:800; letter-spacing:-.01em; margin:0 0 12px; }
+  h2 { font-size:1.25rem; line-height:1.35; font-weight:800; letter-spacing:-.01em; margin:0 0 4px; }
+  h3 { font-size:1rem; line-height:1.45; font-weight:700; margin:0 0 2px; }
+  .lead { color:var(--muted); font-size:.93rem; }
+  .q { color:var(--muted); font-size:.83rem; margin-bottom:18px; }
+
+  /* 겹친 카드: 폭이 넓어 기울기만 줄임 */
+  .stack { position:relative; }
+  .stack::before, .stack::after { content:""; position:absolute; inset:0; border-radius:28px; }
+  .stack::before { background:var(--layer2); transform:rotate(-1.4deg) translate(-6px, 6px); }
+  .stack::after  { background:var(--layer1); transform:rotate(.9deg) translate(8px, 4px); }
+  .card { position:relative; z-index:1; background:var(--card); border-radius:28px; padding:28px 28px 32px; box-shadow:var(--shadow); }
+  .stack > .card { padding:30px 28px 28px; }
+
+  .count { font-size:1rem; color:var(--on-bg); }
+  .count b { font-size:1.25rem; font-weight:800; color:var(--ink); margin-left:4px; }
+  .count i { font-style:normal; color:#a3a99f; margin:0 12px; }
+
+  /* 조사 흐름 */
+  .flow { margin-top:26px; display:grid; grid-template-columns:minmax(0,1fr) 140px minmax(0,1.2fr) 140px minmax(0,1.2fr); gap:12px 16px; align-items:stretch; }
+  .flow .box { background:#e6f6cb; color:var(--ok); border-radius:16px; padding:16px 18px; }
+  .flow .arr { display:grid; align-content:center; justify-items:center; gap:8px; color:var(--muted); font-size:.83rem; line-height:1.5; text-align:center; }
+  .flow .arr svg { width:40px; height:40px; display:block; }
+  .lbl { font-size:.8rem; font-weight:700; letter-spacing:.02em; }
+  .big { font-size:1.9rem; font-weight:800; line-height:1.25; letter-spacing:-.02em; white-space:nowrap; }
+  .big small { font-size:.93rem; font-weight:600; letter-spacing:0; }
+  .flow .d { white-space:nowrap; color:#46593a; font-size:.83rem; }
+  .flow .d i { display:inline-block; width:9px; height:9px; border-radius:3px; background:var(--c); margin-right:5px; }
+
+  /* 탭 · 비교 선택 */
+  .folder { --sheet:#f8f9f4; --back:#cfd5c1; margin-top:52px; }
+  .tabs { display:flex; padding-left:0; }
+  .sheet { position:relative; z-index:5; background:var(--sheet); border-radius:28px; padding:30px 28px 32px; box-shadow:0 12px 32px rgba(29,42,34,.08); }
+  .folder:has(#t0[aria-selected=true]) .sheet { border-top-left-radius:0; }
+  /* 폴더 탭: 선택한 탭은 아래 종이와 같은 색으로 이어지고, 나머지는 뒤에 꽂힌 장처럼 보임 */
+  .tabs button { font:inherit; font-size:1rem; font-weight:600; color:#414a39; border:0; cursor:pointer; position:relative; z-index:1;
+                 min-width:180px; padding:13px 26px 43px; margin:8px 0 -30px; background:var(--back); border-radius:20px 20px 0 0; }
+  .tabs button + button { margin-left:-10px; }
+  .tabs button:hover { background:#c5ccb5; color:var(--ink); }
+  .tabs button[aria-selected=true] { z-index:6; margin:0 0 -1px; padding:17px 26px 15px; background:var(--sheet); color:var(--ink); font-weight:800; }
+  .tabs button + button[aria-selected=true] { margin-left:-10px; }
+  .tabs button[aria-selected=true]::before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 1.5px var(--ink); margin-right:10px; vertical-align:1px; }
+  /* 왼쪽 탭이 오른쪽 탭 위로 포개짐: 집계 기준 > 1차 > 2차 > 교육 설계 */
+  #t0[aria-selected=false] { z-index:4; } #t1[aria-selected=false] { z-index:3; } #t2[aria-selected=false] { z-index:2; } #t3[aria-selected=false] { z-index:1; }
+  /* 탭끼리 구분되는 그림자: 아래쪽은 잘라 종이와 이어진 부분에는 생기지 않게 함 */
+  .tabs button { filter:drop-shadow(0 0 5px rgba(29,42,34,.34)); }
+  .tabs button[aria-selected=true] { filter:drop-shadow(0 -1px 5px rgba(29,42,34,.2)); clip-path:inset(-14px -32px 0 -14px); }
+  /* 탭과 종이가 만나는 안쪽 곡선 */
+  .tabs button[aria-selected=true]::after { content:""; position:absolute; right:-18px; bottom:1px; width:18px; height:18px; background:radial-gradient(circle at 100% 0, transparent 17.5px, var(--sheet) 18px); }
+  button:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+
+  /* 핵심 결과: 알림 상자와 같은 라임 배경 */
+  .keys { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:18px; }
+  .key { background:#e6f6cb; color:var(--ok); border-radius:16px; padding:16px 18px; font-size:.92rem; }
+  .key b { font-weight:600; }
+  .key .cnt { font-size:.92rem; font-weight:700; letter-spacing:0; margin-left:8px; }
+
+  section { margin-top:44px; }
+  .head { margin-bottom:16px; max-width:46em; }
+  .head .lead { color:var(--on-bg); }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+
+  .bars { display:grid; gap:12px; }
+  .bar { display:grid; grid-template-columns:minmax(0,45%) minmax(0,1fr); gap:4px 14px; align-items:center; }
+  .bar .t { font-size:.9rem; line-height:1.45; }
+  .track { display:grid; grid-template-columns:minmax(0,1fr) 6.9em; gap:10px; align-items:center; }
+  .track + .track { margin-top:3px; }
+  .track i { display:block; height:14px; background:var(--layer1); border-radius:0 4px 4px 0; }
+  .track i u { display:block; height:100%; border-radius:0 4px 4px 0; background:var(--c); }
+  .num { font-size:.85rem; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--muted); }
+  .num b { color:var(--ink); font-weight:700; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:.85rem; margin:0 0 14px; }
+  .legend span::before { content:""; display:inline-block; width:11px; height:11px; border-radius:3px; background:var(--c); margin-right:7px; vertical-align:-1px; }
+
+  .notes ul { margin:10px 0 0; padding-left:1.2em; color:#4d554a; font-size:.93rem; }
+  .notes li { margin:8px 0; }
+
+  @media (max-width:1120px) {
+    .keys { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .flow { grid-template-columns:minmax(0,1fr); gap:10px; }
+    .flow .arr { grid-template-columns:32px minmax(0,1fr); justify-items:start; align-items:center; gap:12px; text-align:left; }
+    .flow .arr svg { width:32px; height:32px; }
+    .flow .arr br { display:none; }
+    .flow .arr .tip { transform:rotate(90deg); transform-origin:20px 20px; }
+  }
+  @media (max-width:760px) {
+    .grid, .bar { grid-template-columns:minmax(0,1fr); }
+    main { padding:36px 14px 48px; }
+    .folder { margin-top:40px; }
+    .sheet { padding:24px 14px 18px; }
+    .sheet .card { border-radius:22px; padding:22px 18px 24px; }
+    .tabs button { flex:1; min-width:0; padding-left:8px; padding-right:8px; font-size:.95rem; }
+    .tabs button[aria-selected=true] { padding-left:8px; padding-right:8px; }
+    .card, .stack > .card { padding:26px 20px 28px; }
+  }
+  @media (max-width:760px) {
+    .folder:has(#t3[aria-selected=true]) .sheet { border-top-right-radius:0; }
+    #t3[aria-selected=true]::after { display:none; }
+  }
+  @media (max-width:480px) { .tabs button span { display:none; } .tabs button, .tabs button[aria-selected=true] { font-size:.86rem; padding-left:8px; padding-right:4px; } .tabs button[aria-selected=true]::before { display:none; } }
+  @media (max-width:400px) { h1 { font-size:1.35rem; } .keys { grid-template-columns:minmax(0,1fr); } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  @media print { * { print-color-adjust:exact; -webkit-print-color-adjust:exact; } .card { break-inside:avoid; } }
+  /* 2차 설문 전용 */
+  .lead b { color:var(--ink); font-weight:600; }
+  /* 옆 카드와 제목·숫자·교육 설계 줄을 같은 높이에 맞춤 */
+  .sum { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; margin:20px 0 -16px; }
+  .sum .card { display:grid; grid-row:span 3; grid-template-rows:subgrid; margin-bottom:16px; padding:24px 26px 26px; }
+  .plan .so { align-self:stretch; }
+  .plan .lbl { color:#4d6b2a; margin-bottom:4px; }
+  .plan h3 { font-size:1.12rem; font-weight:800; }
+  .area.first { margin-top:0; }
+  /* 위에서 아래로 나열: 왼쪽 제안, 오른쪽 설문 결과 */
+  #p1 { grid-template-columns:minmax(0,1fr); }
+  #p1 .card { grid-row:auto; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto 1fr; column-gap:28px; }
+  #p1 .why { margin:4px 0 0; }
+  #p1 .so { grid-column:2; grid-row:1 / -1; margin-top:0; }
+  @media (max-width:760px) { #p1 .card { grid-template-columns:minmax(0,1fr); grid-template-rows:none; } #p1 .so { grid-column:1; grid-row:auto; margin-top:16px; } }
+  .why { color:var(--muted); font-size:.85rem; margin:2px 0 14px; }
+  .fig { color:var(--ok); }
+  .fig .cnt { font-size:.92rem; font-weight:700; letter-spacing:0; margin-left:8px; }
+  .say { font-size:.92rem; line-height:1.75; }
+  .say b, .hl { background:linear-gradient(#e0f6bf, #e0f6bf) center / 100% 1.12em no-repeat; padding:0 2px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .so { align-self:end; background:#e6f6cb; color:var(--ok); border-radius:14px; padding:11px 15px; font-size:.88rem; margin-top:16px; }
+  .so b { display:block; font-weight:700; margin-bottom:2px; }
+    .sub { font-size:.85rem; font-weight:700; margin:0 0 10px; }
+  .bars + .sub { margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+  @media (max-width:760px) { .sum { grid-template-columns:minmax(0,1fr); } }
+  /* 2차 탭: 위(한눈에 보기) · 아래(근거별 상세 결과) */
+  .area { margin-top:30px; }
+  .area > h2 { font-size:1.4rem; }
+  .area > .lead { color:var(--on-bg); }
+  .area + .area { margin-top:48px; padding-top:40px; border-top:2px solid #d3d8c6; }
+  .area section { margin-top:36px; }
+  .area section h3.sec { font-size:1.12rem; font-weight:800; margin:0 0 2px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="stack"><div class="card">
+    <h1>2027 세무·회계 AI 교육 설문 결과</h1>
+    <p class="lead">1차 수요조사에서 참여 의사를 밝힌 분들에게 2차 설문을 진행했습니다.<br>2차 설문은 AI 사용자용과 미사용자용으로 나눠 물었고, 두 조사는 연락처로 연결했습니다.</p>
+    <div class="flow" id="flow"></div>
+  </div></header>
+
+  <div class="folder">
+    <div class="tabs" role="tablist" aria-label="보기 선택">
+      <button type="button" role="tab" id="t0" aria-controls="v0">집계 기준</button>
+      <button type="button" role="tab" id="t1" aria-controls="v1">1차 <span>설문 </span>결과</button>
+      <button type="button" role="tab" id="t2" aria-controls="v2">2차 <span>설문 </span>결과</button>
+      <button type="button" role="tab" id="t3" aria-controls="v3">교육 설계</button>
+    </div>
+    <div class="sheet">
+
+  <div id="v3" role="tabpanel" aria-labelledby="t3">
+    <div class="area first">
+      <h2>교육에 반영할 점</h2>
+      <p class="lead">2차 추가 설문 결과를 바탕으로 2027년 세무·회계 AI 교육의 반 편성, 내용, 보안 방향을 정리했습니다.</p>
+      <div class="sum plan" id="p1"></div>
+    </div>
+    <div class="area">
+      <h2>회사 지원이 필요한 점</h2>
+      <p class="lead">교육만으로 해결하기 어려워 도구와 정책 지원을 함께 검토할 내용입니다.</p>
+      <div class="sum plan" id="p2"></div>
+    </div>
+  </div>
+
+  <div id="v1" role="tabpanel" aria-labelledby="t1">
+    <p class="count" id="c1"></p>
+    <div class="keys" id="k1"></div>
+    <section>
+      <div class="head"><h2>무엇을, 언제 배우고 싶은가</h2><p class="lead" id="s1"></p></div>
+      <div class="grid" id="g1"></div>
+    </section>
+  </div>
+
+  <div id="v2" role="tabpanel" aria-labelledby="t2">
+    <p class="count" id="c2"></p>
+    <div class="area">
+      <h2>한눈에 보기</h2>
+      <p class="lead">1차 수요조사만으로는 AI를 쓰지 않는 이유와 교육 참여에 필요한 지원을 구체적으로 알기 어려워 추가로 물었습니다.<br>2027년 세무·회계 AI 교육을 기능 소개가 아니라, <b>현재 업무 역량과 조직 환경에 맞는 실무형 교육</b>으로 설계하기 위한 보완 조사입니다.</p>
+      <div class="sum" id="sum"></div>
+    </div>
+    <div class="area">
+      <h2>근거별 상세 결과</h2>
+      <p class="lead">추가 설문을 만든 여섯 가지 근거마다 문항별 응답을 정리했습니다.</p>
+      <div id="detail"></div>
+    </div>
+  </div>
+
+  <div id="v0" role="tabpanel" aria-labelledby="t0"><div class="card notes" id="notes"></div></div>
+
+    </div>
+  </div>
+</main>
+<script>
+const D = {"n":{"d":410,"want":400,"contact":284,"t":283,"ta":228,"tb":55,"a":92,"b":16,"r":108,"raw":119,"test":10,"nolink":1},"N":{"all":92,"low":62,"work":30,"must":45,"sched":47},"d1":{"usage":[{"o":"전혀 안 씀","v":78},{"o":"가끔 질문용으로 씀","v":215},{"o":"실무에 조금 씀","v":72},{"o":"자주 활용함","v":45}],"topics":[{"o":"세법·예규 검색 및 검토","v":352},{"o":"엑셀·카드·통장 내역 등 자동 정리 후 검증","v":292},{"o":"문서·안내문 작성","v":142},{"o":"아직 잘 모르겠음","v":9}],"intent":[{"o":"꼭 참여하고 싶음","v":153},{"o":"일정만 맞으면 참여","v":247},{"o":"관심 없음","v":10}],"when":[{"o":"8~9월 (하반기 비수기)","v":336},{"o":"4월 초 또는 4월말 (법인세 신고 직후)","v":22},{"o":"시기 무관","v":22},{"o":"6월 초(종합소득세 신고 직후)","v":21},{"o":"응답 안 함","v":9}]},"reasons":[{"o":"사용 방법이나 질문하는 방법을 잘 몰라서","v":7},{"o":"어떤 업무에 활용할 수 있는지 잘 몰라서","v":7},{"o":"결과가 정확한지 신뢰하기 어려워서","v":6},{"o":"사용할 수 있는 회사 계정이나 유료 AI 도구가 없어서","v":5},{"o":"배울 시간이나 직접 사용해 볼 기회가 부족해서","v":5},{"o":"업무에서 AI를 사용할 필요성을 아직 느끼지 못해서","v":4},{"o":"기존 업무 방식이 더 익숙하고 편해서","v":4},{"o":"회사의 보안·개인정보·기밀정보 규정이 걱정돼서","v":3}],"excel":[{"o":"자료를 확인하거나 입력·수정하는 정도","a":17,"b":7},{"o":"정렬·필터·기본 함수를 사용한다","a":64,"b":7},{"o":"VLOOKUP/XLOOKUP·피벗테이블 등을 사용한다","a":8,"b":2},{"o":"Excel 반복 업무를 자동화해 본 경험이 있다","a":3,"b":0}],"support":[{"o":"회사 업무 프로세스에 맞는 AI 교육과 환경 필요","a":42,"b":9},{"o":"업무용 유료 AI 서비스 계정 제공","a":15,"b":2},{"o":"회사 내부 문서·데이터와 연결할 수 있는 AI 환경","a":14,"b":3},{"o":"문서·스프레드시트 등 기존 업무 프로그램과 연계된 AI 제공","a":13,"b":2},{"o":"AI 사용 보안 및 개인정보 보호 기준","a":7,"b":0},{"o":"기타 (직접 입력)","a":1,"b":0}],"qa":[{"k":"diff","q":"현재 AI를 실제 업무에 활용하면서 어려움을 느끼는 부분은 무엇인가요?","r":[{"o":"AI 답변과 세법·예규 근거가 맞는지 판단하기 어렵다","c":{"all":37,"low":26,"work":11,"must":15,"sched":22}},{"o":"AI 결과를 실제 업무 결과물로 연결하거나 반복 업무에 재사용하기 어렵다","c":{"all":20,"low":12,"work":8,"must":9,"sched":11}},{"o":"개인정보·고객정보 때문에 실제 업무자료를 쓰기 어렵다","c":{"all":11,"low":6,"work":5,"must":8,"sched":3}},{"o":"Excel·PDF 등 파일과 여러 자료를 AI로 분석·검증하기 어렵다","c":{"all":10,"low":8,"work":2,"must":6,"sched":4}},{"o":"AI에게 원하는 업무를 지시하고 원하는 결과를 얻기 어렵다","c":{"all":8,"low":7,"work":1,"must":2,"sched":6}},{"o":"특별히 어려운 점이 없다","c":{"all":6,"low":3,"work":3,"must":5,"sched":1}}]},{"k":"verify","q":"AI가 제시한 세법·예규 정보를 실제 업무에 활용하기 전에, 보통 어디까지 확인하시나요?","r":[{"o":"AI 답변을 별도 확인 없이 그대로 참고·인용한다","c":{"all":12,"low":9,"work":3,"must":6,"sched":6}},{"o":"AI에게 답변의 출처나 근거를 다시 요청한다","c":{"all":18,"low":14,"work":4,"must":9,"sched":9}},{"o":"AI가 제시한 법령·예규의 원문을 찾아 실제로 있는지 확인한다","c":{"all":43,"low":31,"work":12,"must":20,"sched":23}},{"o":"AI가 제시한 법령·예규의 원문과 함께 적용 시점·조건·예외사항까지 확인한다","c":{"all":17,"low":6,"work":11,"must":9,"sched":8}},{"o":"세법·예규는 AI를 쓰지 않고 직접 찾아 확인한다","c":{"all":2,"low":2,"work":0,"must":1,"sched":1}}]},{"k":"file","q":"AI에 Excel·PDF 등의 파일을 활용해 어디까지 처리해 본 경험이 있나요?","r":[{"o":"파일을 첨부해본 적이 없다","c":{"all":28,"low":25,"work":3,"must":14,"sched":14}},{"o":"파일을 첨부해 내용에 대해 질문해봤다","c":{"all":18,"low":14,"work":4,"must":9,"sched":9}},{"o":"파일 내용을 정리하거나 표로 만들어봤다","c":{"all":29,"low":19,"work":10,"must":11,"sched":18}},{"o":"여러 파일·자료를 비교·분석하거나 누락·중복·오류를 찾아봤다","c":{"all":14,"low":4,"work":10,"must":9,"sched":5}},{"o":"반복적으로 사용하는 파일 분석 절차를 만들어 사용하고 있다","c":{"all":3,"low":0,"work":3,"must":2,"sched":1}}]},{"k":"flow","q":"AI를 활용해 하나의 업무를 처음부터 결과물 완성까지 연결해 본 경험이 있나요?","r":[{"o":"없다","c":{"all":20,"low":19,"work":1,"must":7,"sched":13}},{"o":"AI에게 질문하거나 정보를 찾는 정도까지 해봤다","c":{"all":40,"low":32,"work":8,"must":19,"sched":21}},{"o":"AI로 자료를 분석·정리하고 그 결과를 검증해봤다","c":{"all":15,"low":8,"work":7,"must":7,"sched":8}},{"o":"검증한 결과를 문서나 업무 결과물 작성까지 연결해봤다","c":{"all":12,"low":3,"work":9,"must":10,"sched":2}},{"o":"여러 AI·도구·자료를 연결해 하나의 업무를 처리해봤다","c":{"all":5,"low":0,"work":5,"must":2,"sched":3}}]},{"k":"reuse","q":"AI를 활용한 업무 방식을 다시 사용할 때 보통 어떻게 하시나요?","r":[{"o":"매번 처음부터 새로 질문한다","c":{"all":48,"low":39,"work":9,"must":23,"sched":25}},{"o":"이전 질문을 복사하거나 저장해 두고 수정해서 쓴다","c":{"all":32,"low":20,"work":12,"must":14,"sched":18}},{"o":"업무별 프롬프트나 템플릿을 만들어 사용한다","c":{"all":7,"low":1,"work":6,"must":5,"sched":2}},{"o":"여러 단계의 업무 절차를 정해 반복해서 사용한다","c":{"all":4,"low":2,"work":2,"must":2,"sched":2}},{"o":"다른 사람도 사용할 수 있도록 업무 절차나 템플릿을 표준화해 두었다","c":{"all":1,"low":0,"work":1,"must":1,"sched":0}}]},{"k":"data","q":"실제 업무자료를 AI에 활용할 때 어떻게 하고 계신가요?","r":[{"o":"개인정보·고객정보가 없거나 비식별화한 자료만 사용한다","c":{"all":28,"low":13,"work":15,"must":13,"sched":15}},{"o":"실제 업무자료는 AI에 입력하지 않는다","c":{"all":24,"low":23,"work":1,"must":10,"sched":14}},{"o":"별도의 기준 없이 필요한 업무자료를 사용하고 있다","c":{"all":17,"low":13,"work":4,"must":8,"sched":9}},{"o":"회사에서 허용한 AI 서비스에만 업무자료를 사용한다","c":{"all":14,"low":7,"work":7,"must":7,"sched":7}},{"o":"어떤 기준으로 업무자료를 사용해야 하는지 잘 모르겠다","c":{"all":9,"low":6,"work":3,"must":7,"sched":2}}]}],"qt":{"excel":"Excel은 어느 정도 사용하시나요?","support":"회사에서 업무용 AI를 활용하기 위해 필요하다고 생각하는 지원은 무엇인가요?","reasons":"현재 AI(ChatGPT, Copilot 등)를 사용하지 않는 이유는 무엇인가요?"},"orgAny":7};
+const $ = id => document.getElementById(id), pc = (v, n) => n ? Math.round(v / n * 100) : 0;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const N = D.n;
+const track = (v, n, c, txt) => `<div class="track"><i><u style="width:${v / n * 100}%;--c:var(${c})"></u></i><span class="num"><b>${pc(v, n)}%</b> ${txt || v + '명'}</span></div>`;
+const bar = (o, tracks) => `<div class="bar"><div class="t">${esc(o)}</div><div>${tracks}</div></div>`;
+const bars = (rows, n, c) => `<div class="bars">${rows.map(r => bar(r.o, track(r.v, n, c))).join('')}</div>`;
+const legend = a => a.map(([t, c]) => `<span style="--c:var(${c})">${t}</span>`).join('');
+const card = (t, q, body, cls = '') => `<div class="card ${cls}"><h3><span class="hl">${t}</span></h3><p class="q">${esc(q)}</p>${body}</div>`;
+const Q = k => D.qa.find(q => q.k === k), val = (k, s, g = 'all') => Q(k).r.find(r => r.o.startsWith(s)).c[g];
+const first = (a, s) => a.find(r => r.o.startsWith(s)).v;
+
+// 검정 화살표 (좁은 화면에서는 아래 방향)
+const arrow = `<svg viewBox="0 0 40 40" aria-hidden="true"><path class="tip" d="M6 20h27M22 9l11 11-11 11" fill="none" stroke="#1d2a22" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const who = (a, b, ra = '', rb = '') => `<p class="d"><i style="--c:var(--a)"></i>AI 사용자 ${a}명${ra}</p><p class="d"><i style="--c:var(--b)"></i>AI 미사용자 ${b}명${rb}</p>`;
+$('flow').innerHTML = `
+  <div class="box"><p class="lbl">1차 수요조사</p><p class="big">${N.d}<small>명 응답</small></p><p class="d">참여 의사 있음 ${N.want}명 (${pc(N.want, N.d)}%)</p></div>
+  <div class="arr">${arrow}<span>참여 의사, <br>개인정보 동의, <br>연락처가 <br>모두 있는 분</span></div>
+  <div class="box"><p class="lbl">2차 설문 대상</p><p class="big">${N.t}<small>명</small></p><p class="d">1차 응답자 중 ${pc(N.t, N.d)}%</p>${who(N.ta, N.tb, ` (${pc(N.ta, N.d)}%)`, ` (${pc(N.tb, N.d)}%)`)}</div>
+  <div class="arr">${arrow}<span>AI 사용 여부로 <br>나눠 진행</span></div>
+  <div class="box"><p class="lbl">2차 응답</p><p class="big">${N.r}<small>명</small></p><p class="d">2차 대상자 중 ${pc(N.r, N.t)}%</p>${who(N.a, N.b, ` (참여율 ${pc(N.a, N.ta)}%)`, ` (참여율 ${pc(N.b, N.tb)}%)`)}</div>`;
+
+const d1 = D.d1, aug = first(d1.when, '8~9월');
+const key = (v, t, c) => `<div class="key"><p class="big">${v}<small>%</small><span class="cnt">${c}명</span></p><p>${t}</p></div>`;
+const key1 = (c, t) => key(pc(c, N.d), t, c);
+$('k1').innerHTML =
+  key1(N.want, '교육 <b>참여할 의사</b> 있음') +
+  key1(aug, '<b>8~9월 개강</b>을 선호함') +
+  key1(first(d1.topics, '세법'), '<b>세법·예규 검색 및 검토</b>를 배우고 싶어함') +
+  key1(N.d - first(d1.usage, '전혀'), '가끔 <b>업무에 AI 사용</b>');
+
+// 1차는 전체 대상 인원을 알면 FIRST_TARGET에 넣으면 같은 형식으로 표시됨
+const FIRST_TARGET = null;
+const count = (t, v) => (t ? `설문 대상 <b>${t}명</b><i>/</i>` : '') + `설문 응답 <b>${v}명</b>`;
+$('c1').innerHTML = count(FIRST_TARGET, N.d); $('c2').innerHTML = count(N.t, N.r);
+$('s1').textContent = `1차 응답자 ${N.d}명 전체 기준입니다.`;
+$('g1').innerHTML =
+  card('세법·예규 검색과 엑셀 자동 정리에 관심이 몰림', '가장 배우고 싶은 실무 분야 (복수 선택)', bars(d1.topics, N.d, '--first')) +
+  card('열 명 중 여덟 명이 8~9월을 선호', '참여하기 편한 개강 시기', bars(d1.when, N.d, '--first')) +
+  card('대부분 AI를 쓰지만, 절반은 가끔 질문하는 정도', '현재 업무에 AI를 활용하고 계신가요?', bars(d1.usage, N.d, '--first')) +
+  card('관심 없다는 응답은 ' + first(d1.intent, '관심') + '명뿐', "국비지원 '세무·회계 맞춤형 AI 교육'이 열리면 참여하시겠어요?", bars(d1.intent, N.d, '--first'));
+
+// ---------- 2차 ----------
+const lgd = a => `<div class="legend">${legend(a)}</div>`;
+const qcard = (k, t) => card(t, Q(k).q, bars(Q(k).r.map(r => ({ o: r.o, v: r.c.all })), N.a, '--a'));
+const why = s => D.reasons.find(r => r.o.startsWith(s));
+const two = rows => lgd([[`AI 사용자 (${N.a}명)`, '--a'], [`AI 미사용자 (${N.b}명)`, '--b']]) + `<div class="bars">${rows.map(r => bar(r.o, track(r.a, N.a, '--a') + track(r.b, N.b, '--b'))).join('')}</div>`;
+
+const how = why('사용 방법'), use = why('어떤 업무'), trust = why('결과가 정확'), tool = why('사용할 수 있는 회사'), sec = why('회사의 보안'), time = why('배울 시간'), need = why('업무에서 AI'), habit = why('기존 업무');
+const basic = D.excel.slice(0, 2).reduce((s, r) => s + r.a + r.b, 0);
+const noRule = val('data', '별도의 기준') + val('data', '어떤 기준');
+const org = D.support.slice(1, 5).reduce((s, r) => s + r.a + r.b, 0);
+const upto = g => val('flow', '없다', g) + val('flow', 'AI에게 질문', g);
+const judge = val('diff', 'AI 답변과 세법');
+const S = [
+  { t: '디지털 기초 역량', why: '교육의 시작 난이도와 데이터 실습 수준을 정하기 위해 Excel 활용 수준을 확인', v: basic, n: N.r, say: '2차 응답자 중 Excel을 <b>기본 함수까지만</b> 사용' },
+  { t: 'AI 미사용 원인', why: '교육으로 해결할 문제와 조직 차원에서 해결할 문제를 구별', v: D.orgAny, n: N.b, say: 'AI 미사용자 중 <b>계정·도구나 보안 규정</b>도 이유로 꼽음' },
+  { t: '교육 내용의 우선순위', why: '활용 사례, 사용법, 결과 검증 중 무엇을 강화할지 결정', v: judge, n: N.a, say: 'AI 사용자 중 <b>AI 답변이 세법 근거에 맞는지 판단</b>하기 어려워함' },
+  { t: '보안·개인정보 교육 필요성', why: '입력해도 되는 정보와 안 되는 정보, 안전한 사용 기준을 교육에 넣을 근거 확보', v: noRule, n: N.a, say: 'AI 사용자 중 업무자료를 쓰는 <b>기준이 없거나 모름</b>' },
+  { t: '조직 차원의 지원 요구', why: '교육만으로 해결하기 어려운 요구를 회사의 도구·정책 지원 검토 자료로 활용', v: org, n: N.r, say: '2차 응답자 중 <b>계정, 프로그램·내부 데이터 연계, 보안 기준</b>을 가장 필요한 지원으로 선택' },
+  { t: '1차 응답과 연계', why: '1차에서 한 답과 연결해 학습자별 교육 요구를 더 정확하게 파악', v: upto('low'), n: D.N.low, say: '1차에서 <b>가끔 질문용</b>으로 쓴다고 한 분 중 질문하는 단계까지만 경험' },
+];
+$('sum').innerHTML = S.map((s, i) => `<div class="card"><h3>${i + 1}. ${s.t}</h3><p class="why">${s.why}</p><div><p class="big fig">${pc(s.v, s.n)}<small>%</small><span class="cnt">${s.v}명</span></p><p class="say">${s.say}</p></div></div>`).join('');
+
+const plan = a => a.map(([l, h, e, d]) => `<div class="card"><p class="lbl">${l}</p><h3>${h}</h3>${d ? `<p class="why">${d}</p>` : ''}<p class="so"><b>설문 결과</b>${e}</p></div>`).join('');
+const P = (v, n) => `<strong>${pc(v, n)}%</strong>`;
+$('p1').innerHTML = plan([
+  ['반 편성', 'AI 활용 수준에 따라 반을 나누는 방안 검토', `질문하는 단계까지만 경험한 비율이 가끔 질문용으로 쓰는 분은 ${P(upto('low'), D.N.low)}, 실무에 활용하는 분은 ${P(upto('work'), D.N.work)}`],
+  ['결과 검증과 기초', 'AI 사용자는 결과 검증, 미사용자는 사용법과 업무 사례부터', `사용자의 ${P(judge, N.a)}가 세법 근거 판단을 어려워하고, 미사용자는 사용 방법(${P(how.v, N.b)})과 쓸 곳(${P(use.v, N.b)})을 몰라서 쓰지 않음`, 'AI 답변을 세법·예규 원문과 대조하는 방법, 기초 질문법과 세무·회계 업무 사례'],
+  ['질문과 절차 재사용', '프롬프트 &amp; Skill 작성해 쓰는 실습', `AI 사용자의 ${P(val('reuse', '매번'), N.a)}는 매번 처음부터 새로 질문하고, 업무별 프롬프트나 템플릿을 만들어 쓰는 분은 ${P(val('reuse', '업무별'), N.a)}, 업무 절차를 정해 반복해 쓰는 분은 ${P(val('reuse', '여러 단계'), N.a)}`, '자주 쓰는 질문을 템플릿으로 정리하기, 업무 절차와 기준을 Skill 파일로 만들어 AI가 같은 방식으로 처리하게 하기'],
+  ['도구 활용과 연결', '파일 첨부, 업무 도구와 AI를 연결하는 실습', `AI 사용자의 ${P(val('file', '파일을 첨부해본'), N.a)}는 파일을 첨부해 본 적이 없고, 여러 AI·도구·자료를 연결해 업무를 처리해 본 분은 ${P(val('flow', '여러 AI'), N.a)}`, '여러 자료를 비교·분석해 누락·중복·오류 검증하기, 문서·스프레드시트와 AI를 연결해 하나의 업무를 끝까지 처리하기'],
+  ['보안·개인정보', '입력 가능한 정보와 금지 정보의 기준을 교육에 포함', `AI 사용자의 ${P(noRule, N.a)}가 업무자료를 쓰는 기준이 없거나 모름`],
+]);
+$('p2').innerHTML = plan([
+  ['도구와 환경', '유료 AI 계정과 내부 문서·데이터 연계 환경 우선 검토', `2차 응답자의 ${P(org, N.r)}가 계정, 프로그램·내부 데이터 연계, 보안 기준을 가장 필요한 지원으로 선택`],
+  ['AI 미사용자', '교육과 회사 지원을 함께 진행', `미사용자의 ${P(D.orgAny, N.b)}가 계정·도구나 보안 규정도 이유로 꼽았고, 전원이 교육으로 풀 수 있는 이유도 함께 선택`],
+]);
+
+const sec1 = (i, body) => `<section><div class="head"><h3 class="sec">${i + 1}. ${S[i].t}</h3><p class="lead">${S[i].why}</p></div>${body}</section>`;
+const IND = [['세법 근거 판단이 어려움', 'diff', ['AI 답변과 세법']], ['파일을 첨부해 본 적이 없음', 'file', ['파일을 첨부해본']], ['질문하는 단계까지만 경험', 'flow', ['없다', 'AI에게 질문']], ['매번 처음부터 새로 질문', 'reuse', ['매번']], ['업무자료 기준이 없거나 모름', 'data', ['별도의 기준', '어떤 기준']]];
+const sumv = (x, g) => x[2].reduce((t, p) => t + val(x[1], p, g), 0);
+const orig = val('verify', 'AI가 제시한 법령·예규의 원문을') + val('verify', 'AI가 제시한 법령·예규의 원문과');
+$('detail').innerHTML =
+  sec1(0, card('두 집단 모두 대부분 기본 함수까지만 사용', D.qt.excel, two(D.excel))) +
+  sec1(1, card('쓰는 방법과 쓸 곳을 모른다는 이유가 가장 많음', D.qt.reasons + ' (복수 선택)',
+    `<p class="sub">교육으로 해결할 문제</p>${bars([how, use, trust, time, need, habit], N.b, '--b')}<p class="sub">조직 차원에서 해결할 문제</p>${bars([tool, sec], N.b, '--b')}`)) +
+  sec1(2, `<div class="grid">${card('미사용자는 사례, 사용법, 신뢰성 문제가 비슷함', `미사용 이유 중 교육 방향을 가르는 세 가지 (AI 미사용자 ${N.b}명)`,
+      bars([{ o: '활용 사례 부족 → 업무 사례 중심', v: use.v }, { o: '사용법 부족 → 프롬프트 작성과 기초 실습', v: how.v }, { o: '신뢰성 우려 → 결과 검증과 오류 확인', v: trust.v }], N.b, '--b'))}
+    ${qcard('diff', '사용자의 가장 큰 어려움은 세법 근거 판단')}
+    ${qcard('verify', `${pc(orig, N.a)}%는 원문까지 찾아 확인`)}
+    ${qcard('file', `${pc(val('file', '파일을 첨부해본'), N.a)}%는 파일을 첨부해 본 적이 없음`)}
+    ${qcard('flow', `${pc(upto('all'), N.a)}%는 질문하는 단계를 넘지 못함`)}
+    ${qcard('reuse', '절반은 매번 처음부터 새로 질문')}</div>`) +
+  sec1(3, `<div class="grid">${qcard('data', `${pc(noRule, N.a)}%는 업무자료를 쓰는 기준이 없거나 모름`)}
+    ${card('보안을 가장 큰 문제로 꼽은 비율은 높지 않음', '다른 문항에서 보안·개인정보를 고른 응답', lgd([[`AI 사용자 (${N.a}명)`, '--a'], [`AI 미사용자 (${N.b}명)`, '--b']]) + `<div class="bars">${bar('개인정보·고객정보 때문에 업무자료를 쓰기 어려움', track(val('diff', '개인정보'), N.a, '--a'))}${bar('보안·개인정보 보호 기준이 가장 필요한 지원', track(D.support[4].a, N.a, '--a') + track(D.support[4].b, N.b, '--b'))}${bar('보안·기밀정보 규정이 걱정돼 AI를 쓰지 않음 (복수 선택)', track(sec.v, N.b, '--b'))}</div>`)}</div>`) +
+  sec1(4, card('업무에 맞는 교육과 환경이 1순위, 나머지는 도구와 연계 지원', D.qt.support, two(D.support))) +
+  sec1(5, card('가끔 질문용으로 쓰는 분은 파일 첨부와 업무 연결 경험이 더 적음', '1차에서 답한 AI 활용 정도에 따라 2차 응답을 비교 (AI 사용자)',
+    lgd([[`가끔 질문용으로 씀 (${D.N.low}명)`, '--a2'], [`실무에 조금 씀 · 자주 활용함 (${D.N.work}명)`, '--a']]) +
+    `<div class="bars">${IND.map(x => bar(x[0], track(sumv(x, 'low'), D.N.low, '--a2') + track(sumv(x, 'work'), D.N.work, '--a'))).join('')}</div>`));
+
+const HASH = ['#basis', '#first', '#second', '#design'];
+function tab(i) {
+  for (const n of [0, 1, 2, 3]) { $('v' + n).hidden = n !== i; $('t' + n).setAttribute('aria-selected', n === i); $('t' + n).tabIndex = n === i ? 0 : -1; }
+}
+const go = i => { tab(i); history.replaceState(null, '', HASH[i]); };
+HASH.forEach((h, i) => $('t' + i).onclick = () => go(i));
+document.querySelector('.tabs').addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; const i = (+e.target.id[1] + (e.key === 'ArrowRight' ? 1 : 3)) % 4; go(i); $('t' + i).focus(); });
+tab(HASH.includes(location.hash) ? HASH.indexOf(location.hash) : 2); // 기본: 2차 설문 결과
+
+$('notes').innerHTML = `<h3>집계 기준</h3><ul>
+  <li>1차 수요조사: 2026년 12월 2일부터 받은 응답 ${N.d}건. 2차 설문: 2026년 12월 9~11일.</li>
+  <li>1차와 2차는 응답자가 남긴 연락처로 연결했습니다. 참여 의사가 있고 개인정보 수집에 동의했으며 연락처를 남긴 분만 2차 대상입니다.</li>
+  <li>2차 설문은 1차에서 AI를 “전혀 안 씀”으로 답한 분은 미사용자용, 그 외는 사용자용으로 나눴습니다.</li>
+  <li>2차 전체 제출 ${N.raw}건 중 시험 제출 ${N.test}건과 1차 응답이 없는 ${N.nolink}건을 뺀 ${N.r}건을 집계했습니다.</li>
+  <li>AI 미사용자 응답은 ${N.b}명이라 한 명이 약 6%입니다. 경향을 참고하는 정도로 보시는 것이 좋습니다.</li>
+  <li>미사용 이유를 교육과 조직으로 나눈 것, “교육 설계” 탭의 방향은 응답을 해석한 내용이며 설문에 있던 구분이 아닙니다.</li>
+  <li>비율은 반올림해 합이 100%가 아닐 수 있고, 복수 선택 문항은 합이 100%를 넘습니다.</li>
+  <li>이 페이지에는 집계한 숫자만 있으며 연락처와 개인별 응답은 들어 있지 않습니다.</li></ul>`;
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@
 | | 주소 |
 |---|---|
 | 🔗 설문 참여 페이지 (참여자용 공통 URL) | https://ami2005.github.io/ai_survey_2027/ |
+| 📊 설문 결과 대시보드 (집계 숫자만) | https://ami2005.github.io/ai_survey_2027/dashboard/ |
 | 📅 설문조사 기간 | **2026.12.9(수) ~ 12.11(금)**, 한국 시간 |
 | 📘 만들기 실습 가이드 (PDF, A4 가로 12쪽) | [guide/SurveyFor2027_guide.pdf](guide/SurveyFor2027_guide.pdf) |
 | ⚙️ Power Automate · Forms 설정 가이드 | [docs/power-automate-guide.md](docs/power-automate-guide.md) |
@@ -55,6 +56,7 @@
 | `index.html` | 확인 페이지 본체. GitHub Pages로 배포되는 파일 하나짜리 웹 페이지 |
 | `guide/SurveyFor2027_guide.pdf` | 같은 시스템을 처음부터 만드는 교육용 실습 가이드 |
 | `docs/power-automate-guide.md` | Forms 설정, 흐름 3개의 동작·식, 시험·문제 해결 (개인정보 가림) |
+| `dashboard/index.html` | 1차·2차 설문 결과 대시보드. 집계한 숫자만 있고 연락처와 개인별 응답은 없음 |
 | `README.md` | 지금 보고 있는 안내 문서 |
 
 ## 개인정보 보호
