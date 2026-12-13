@@ -89,6 +89,9 @@
   .bar { display:grid; grid-template-columns:minmax(0,45%) minmax(0,1fr); gap:4px 14px; align-items:center; }
   .bar .t { font-size:.9rem; line-height:1.45; }
   .track { display:grid; grid-template-columns:minmax(0,1fr) 6.9em; gap:10px; align-items:center; }
+  /* 카드가 좁으면 항목 이름을 막대 위로 올려 막대 길이를 확보 */
+  .bars { container-type:inline-size; }
+  @container (max-width:430px) { .bar { grid-template-columns:minmax(0,1fr); } }
   .track + .track { margin-top:3px; }
   .track i { display:block; height:14px; background:var(--layer1); border-radius:0 4px 4px 0; }
   .track i u { display:block; height:100%; border-radius:0 4px 4px 0; background:var(--c); }
