@@ -65,7 +65,7 @@
   .tabs button[aria-selected=true] { z-index:6; margin:0 0 -1px; padding:17px 26px 15px; background:var(--sheet); color:var(--ink); font-weight:800; }
   .tabs button + button[aria-selected=true] { margin-left:-10px; }
   .tabs button[aria-selected=true]::before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 1.5px var(--ink); margin-right:10px; vertical-align:1px; }
-  /* 왼쪽 탭이 오른쪽 탭 위로 포개짐: 집계 기준 > 1차 > 2차 > 교육 설계 */
+  /* 왼쪽 탭이 오른쪽 탭 위로 포개짐: 집계 기준 > 1차 > 2차 > 교육 방향 */
   #t0[aria-selected=false] { z-index:4; } #t1[aria-selected=false] { z-index:3; } #t2[aria-selected=false] { z-index:2; } #t3[aria-selected=false] { z-index:1; }
   /* 탭끼리 구분되는 그림자: 아래쪽은 잘라 종이와 이어진 부분에는 생기지 않게 함 */
   .tabs button { filter:drop-shadow(0 0 5px rgba(29,42,34,.34)); }
@@ -131,7 +131,7 @@
   @media print { * { print-color-adjust:exact; -webkit-print-color-adjust:exact; } .card { break-inside:avoid; } }
   /* 2차 설문 전용 */
   .lead b { color:var(--ink); font-weight:600; }
-  /* 옆 카드와 제목·숫자·교육 설계 줄을 같은 높이에 맞춤 */
+  /* 옆 카드와 제목·숫자·교육 방향 줄을 같은 높이에 맞춤 */
   .sum { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; margin:20px 0 -16px; }
   .sum .card { display:grid; grid-row:span 3; grid-template-rows:subgrid; margin-bottom:16px; padding:24px 26px 26px; }
   .plan .so { align-self:stretch; }
@@ -178,7 +178,7 @@
       <button type="button" role="tab" id="t0" aria-controls="v0">집계 기준</button>
       <button type="button" role="tab" id="t1" aria-controls="v1">1차 <span>설문 </span>결과</button>
       <button type="button" role="tab" id="t2" aria-controls="v2">2차 <span>설문 </span>결과</button>
-      <button type="button" role="tab" id="t3" aria-controls="v3">교육 설계</button>
+      <button type="button" role="tab" id="t3" aria-controls="v3">교육 방향</button>
     </div>
     <div class="sheet">
 
@@ -349,7 +349,7 @@ $('notes').innerHTML = `<h3>집계 기준</h3><ul>
   <li>2차 설문은 1차에서 AI를 “전혀 안 씀”으로 답한 분은 미사용자용, 그 외는 사용자용으로 나눴습니다.</li>
   <li>2차 전체 제출 ${N.raw}건 중 시험 제출 ${N.test}건과 1차 응답이 없는 ${N.nolink}건을 뺀 ${N.r}건을 집계했습니다.</li>
   <li>AI 미사용자 응답은 ${N.b}명이라 한 명이 약 6%입니다. 경향을 참고하는 정도로 보시는 것이 좋습니다.</li>
-  <li>미사용 이유를 교육과 조직으로 나눈 것, “교육 설계” 탭의 방향은 응답을 해석한 내용이며 설문에 있던 구분이 아닙니다.</li>
+  <li>미사용 이유를 교육과 조직으로 나눈 것, “교육 방향” 탭의 제안은 응답을 해석한 내용이며 설문에 있던 구분이 아닙니다.</li>
   <li>비율은 반올림해 합이 100%가 아닐 수 있고, 복수 선택 문항은 합이 100%를 넘습니다.</li>
   <li>이 페이지에는 집계한 숫자만 있으며 연락처와 개인별 응답은 들어 있지 않습니다.</li></ul>`;
 </script>
