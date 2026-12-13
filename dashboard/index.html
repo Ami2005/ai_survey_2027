@@ -135,12 +135,14 @@
   .plan .lbl { color:#4d6b2a; margin-bottom:4px; }
   .plan h3 { font-size:1.12rem; font-weight:800; }
   .area.first { margin-top:0; }
+  #p2 .card { grid-row:span 4; }
+  #p2 .why { margin:4px 0 0; }
   /* 위에서 아래로 나열: 왼쪽 제안, 오른쪽 설문 결과 */
-  #p1 { grid-template-columns:minmax(0,1fr); }
-  #p1 .card { grid-row:auto; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto 1fr; column-gap:28px; }
-  #p1 .why { margin:4px 0 0; }
-  #p1 .so { grid-column:2; grid-row:1 / -1; margin-top:0; }
-  @media (max-width:760px) { #p1 .card { grid-template-columns:minmax(0,1fr); grid-template-rows:none; } #p1 .so { grid-column:1; grid-row:auto; margin-top:16px; } }
+  .rows { grid-template-columns:minmax(0,1fr); }
+  .rows .card { grid-row:auto; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto 1fr; column-gap:28px; }
+  .rows .why { margin:4px 0 0; }
+  .rows .so { grid-column:2; grid-row:1 / -1; margin-top:0; }
+  @media (max-width:760px) { .rows .card { grid-template-columns:minmax(0,1fr); grid-template-rows:none; } .rows .so { grid-column:1; grid-row:auto; margin-top:16px; } }
   .why { color:var(--muted); font-size:.85rem; margin:2px 0 14px; }
   .fig { color:var(--ok); }
   .fig .cnt { font-size:.92rem; font-weight:700; letter-spacing:0; margin-left:8px; }
@@ -179,13 +181,18 @@
 
   <div id="v3" role="tabpanel" aria-labelledby="t3">
     <div class="area first">
-      <h2>교육에 반영할 점</h2>
-      <p class="lead">2차 추가 설문 결과를 바탕으로 2027년 세무·회계 AI 교육의 반 편성, 내용, 보안 방향을 정리했습니다.</p>
-      <div class="sum plan" id="p1"></div>
+      <h2>1차 수요조사에서 확인한 교육 니즈</h2>
+      <p class="lead">1차 응답자가 배우고 싶은 분야와 참여 조건입니다.</p>
+      <div class="sum plan rows" id="p0"></div>
     </div>
     <div class="area">
-      <h2>회사 지원이 필요한 점</h2>
-      <p class="lead">교육만으로 해결하기 어려워 도구와 정책 지원을 함께 검토할 내용입니다.</p>
+      <h2>교육에 반영할 점</h2>
+      <p class="lead">2차 추가 설문 결과를 바탕으로 2027년 세무·회계 AI 교육의 반 편성, 내용, 보안 방향을 정리했습니다. 정리한 내용을 바탕으로 설문 참여자들의 교육 니즈와 연계해 교육 일정을 수립하고, 세무·회계 실제 업무를 반영한 교육 구성이 필요합니다.</p>
+      <div class="sum plan rows" id="p1"></div>
+    </div>
+    <div class="area">
+      <h2>회사 또는 개인 환경을 고려할 점</h2>
+      <p class="lead">회사 지원을 받기 어려운 사무실의 학습자도 있어, 회사와 개인 어느 쪽 환경에서도 활용할 수 있는 교육이 필요합니다.</p>
       <div class="sum plan" id="p2"></div>
     </div>
   </div>
@@ -265,7 +272,7 @@ $('g1').innerHTML =
 const lgd = a => `<div class="legend">${legend(a)}</div>`;
 const qcard = (k, t) => card(t, Q(k).q, bars(Q(k).r.map(r => ({ o: r.o, v: r.c.all })), N.a, '--a'));
 const why = s => D.reasons.find(r => r.o.startsWith(s));
-const two = rows => lgd([[`AI 사용자 (${N.a}명)`, '--a'], [`AI 미사용자 (${N.b}명)`, '--b']]) + `<div class="bars">${rows.map(r => bar(r.o, track(r.a, N.a, '--a') + track(r.b, N.b, '--b'))).join('')}</div>`;
+const two = rows => `<div class="bars">${rows.map(r => bar(r.o, track(r.a, N.a, '--a') + track(r.b, N.b, '--b'))).join('')}</div>`;
 
 const how = why('사용 방법'), use = why('어떤 업무'), trust = why('결과가 정확'), tool = why('사용할 수 있는 회사'), sec = why('회사의 보안'), time = why('배울 시간'), need = why('업무에서 AI'), habit = why('기존 업무');
 const basic = D.excel.slice(0, 2).reduce((s, r) => s + r.a + r.b, 0);
@@ -285,6 +292,12 @@ $('sum').innerHTML = S.map((s, i) => `<div class="card"><h3>${i + 1}. ${s.t}</h3
 
 const plan = a => a.map(([l, h, e, d]) => `<div class="card"><p class="lbl">${l}</p><h3>${h}</h3>${d ? `<p class="why">${d}</p>` : ''}<p class="so"><b>설문 결과</b>${e}</p></div>`).join('');
 const P = (v, n) => `<strong>${pc(v, n)}%</strong>`;
+const top1 = k => first(d1.topics, k), want1 = k => first(d1.intent, k);
+$('p0').innerHTML = plan([
+  ['배우고 싶은 분야', '세법·예규 검색과 자료 자동 정리 후 검증을 중심 주제로 구성', `1차 응답자의 ${P(top1('세법'), N.d)}가 세법·예규 검색 및 검토, ${P(top1('엑셀'), N.d)}가 엑셀·카드·통장 내역 자동 정리 후 검증, ${P(top1('문서'), N.d)}가 문서·안내문 작성을 선택 (복수 선택)`, '실무에서 바로 쓰는 세법·예규 확인과 자료 검증을 먼저, 문서·안내문 작성은 보조 주제로'],
+  ['개강 시기', 'AI 사용 여부에 따라 교육 빈도 다르게', `1차 응답자의 ${P(aug, N.d)}가 8~9월을 선호, ${P(first(d1.when, '4월'), N.d)}가 4월 초 또는 4월 말을 선호`, '교육 니즈는 8~9월 개강이 다수이나, 법인세 신고 직후인 4월과 하반기 비수기인 8월 2회를 염두하고 있음. AI 활용도가 높은 사용자에 대한 별도 교육 필요'],
+  ['참여 조건', '업무와 병행하기 쉬운 일정으로 운영', `국비지원 교육이 열리면 ${P(want1('꼭'), N.d)}는 꼭 참여, ${P(want1('일정만'), N.d)}는 일정만 맞으면 참여`, '교육 일정을 미리 안내하고, 국비지원에 대한 교육 일정 구성 & 협의 필요'],
+]);
 $('p1').innerHTML = plan([
   ['반 편성', 'AI 활용 수준에 따라 반을 나누는 방안 검토', `질문하는 단계까지만 경험한 비율이 가끔 질문용으로 쓰는 분은 ${P(upto('low'), D.N.low)}, 실무에 활용하는 분은 ${P(upto('work'), D.N.work)}`],
   ['결과 검증과 기초', 'AI 사용자는 결과 검증, 미사용자는 사용법과 업무 사례부터', `사용자의 ${P(judge, N.a)}가 세법 근거 판단을 어려워하고, 미사용자는 사용 방법(${P(how.v, N.b)})과 쓸 곳(${P(use.v, N.b)})을 몰라서 쓰지 않음`, 'AI 답변을 세법·예규 원문과 대조하는 방법, 기초 질문법과 세무·회계 업무 사례'],
@@ -293,8 +306,8 @@ $('p1').innerHTML = plan([
   ['보안·개인정보', '입력 가능한 정보와 금지 정보의 기준을 교육에 포함', `AI 사용자의 ${P(noRule, N.a)}가 업무자료를 쓰는 기준이 없거나 모름`],
 ]);
 $('p2').innerHTML = plan([
-  ['도구와 환경', '유료 AI 계정과 내부 문서·데이터 연계 환경 우선 검토', `2차 응답자의 ${P(org, N.r)}가 계정, 프로그램·내부 데이터 연계, 보안 기준을 가장 필요한 지원으로 선택`],
-  ['AI 미사용자', '교육과 회사 지원을 함께 진행', `미사용자의 ${P(D.orgAny, N.b)}가 계정·도구나 보안 규정도 이유로 꼽았고, 전원이 교육으로 풀 수 있는 이유도 함께 선택`],
+  ['도구와 환경', '회사 또는 개인 차원의 유료 AI 계정과 문서·데이터 연계를 고려한 교육', `2차 응답자의 ${P(org, N.r)}가 계정, 프로그램·내부 데이터 연계, 보안 기준을 가장 필요한 지원으로 선택`, '회사 계정을 쓰는 경우와 개인 계정을 쓰는 경우를 나눠 계정 선택과 문서·데이터 연결 방법 안내'],
+  ['AI 미사용자', '회사 지원이 없어도 개인 환경에서 시작할 수 있는 교육', `미사용자의 ${P(tool.v, N.b)}가 사용할 수 있는 회사 계정이나 유료 AI 도구가 없어서 쓰지 않음`, '개인 계정으로 시작하는 방법, 업무자료를 넣기 전에 확인할 보안 기준'],
 ]);
 
 const sec1 = (i, body) => `<section><div class="head"><h3 class="sec">${i + 1}. ${S[i].t}</h3><p class="lead">${S[i].why}</p></div>${body}</section>`;
@@ -313,7 +326,7 @@ $('detail').innerHTML =
     ${qcard('flow', `${pc(upto('all'), N.a)}%는 질문하는 단계를 넘지 못함`)}
     ${qcard('reuse', '절반은 매번 처음부터 새로 질문')}</div>`) +
   sec1(3, `<div class="grid">${qcard('data', `${pc(noRule, N.a)}%는 업무자료를 쓰는 기준이 없거나 모름`)}
-    ${card('보안을 가장 큰 문제로 꼽은 비율은 높지 않음', '다른 문항에서 보안·개인정보를 고른 응답', lgd([[`AI 사용자 (${N.a}명)`, '--a'], [`AI 미사용자 (${N.b}명)`, '--b']]) + `<div class="bars">${bar('개인정보·고객정보 때문에 업무자료를 쓰기 어려움', track(val('diff', '개인정보'), N.a, '--a'))}${bar('보안·개인정보 보호 기준이 가장 필요한 지원', track(D.support[4].a, N.a, '--a') + track(D.support[4].b, N.b, '--b'))}${bar('보안·기밀정보 규정이 걱정돼 AI를 쓰지 않음 (복수 선택)', track(sec.v, N.b, '--b'))}</div>`)}</div>`) +
+    ${card('보안을 가장 큰 문제로 꼽은 비율은 높지 않음', '다른 문항에서 보안·개인정보를 고른 응답', `<div class="bars">${bar('개인정보·고객정보 때문에 업무자료를 쓰기 어려움', track(val('diff', '개인정보'), N.a, '--a'))}${bar('보안·개인정보 보호 기준이 가장 필요한 지원', track(D.support[4].a, N.a, '--a') + track(D.support[4].b, N.b, '--b'))}${bar('보안·기밀정보 규정이 걱정돼 AI를 쓰지 않음 (복수 선택)', track(sec.v, N.b, '--b'))}</div>`)}</div>`) +
   sec1(4, card('업무에 맞는 교육과 환경이 1순위, 나머지는 도구와 연계 지원', D.qt.support, two(D.support))) +
   sec1(5, card('가끔 질문용으로 쓰는 분은 파일 첨부와 업무 연결 경험이 더 적음', '1차에서 답한 AI 활용 정도에 따라 2차 응답을 비교 (AI 사용자)',
     lgd([[`가끔 질문용으로 씀 (${D.N.low}명)`, '--a2'], [`실무에 조금 씀 · 자주 활용함 (${D.N.work}명)`, '--a']]) +
